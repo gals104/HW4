@@ -6,7 +6,7 @@ import java.util.Set;
 /**
 An abstract base class for all battleships, adding shared weapon fields and calculations.
 **/
-public abstract class myAbstractBattleShip extends myAbstractSpaceship{
+public abstract class myAbstractBattleShip extends myAbstractSpaceship {
 
     private List<Weapon> weapons;
 
@@ -37,5 +37,10 @@ public abstract class myAbstractBattleShip extends myAbstractSpaceship{
         }
         return totalCost;
     }
+
+    @Override
+	public String toString() {
+        return super.toString() + "\n\tWeaponArray=" + this.getWeapon();
+	}
 
 }
