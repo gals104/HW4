@@ -1,5 +1,6 @@
 package il.ac.tau.cs.software1.starfleet.model;
 
+import java.util.Objects;
 import java.util.Set;
 
 /** 
@@ -45,5 +46,17 @@ public abstract class myAbstractSpaceship implements Spaceship{
 	public Set<? extends CrewMember> getCrewMembers() {
         return this.crewMembers;
 	}
+
+	@Override
+    public boolean equals(Object other) {
+        if( this == other) {return true;}
+        else if (!(other instanceof Spaceship)) {return false;}
+        else { return Objects.equals(this.getName(), ((Spaceship) other).getName());}
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(this.getName());
+    }
 
 }
