@@ -63,7 +63,7 @@ class AverageAgeOfOfficersTest {
                 new Officer("Dana", 50, 30, OfficerRank.Admiral),
                 new Officer("Din", 29, 5, OfficerRank.Lieutenant)));
 
-        // (36 + 30 + 50 + 29) / 4
+        // (36 + 30 + 50 + 29) / 4 = 36.25f
         assertEquals(36.25f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 }
