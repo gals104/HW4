@@ -39,7 +39,9 @@ public class StarfleetManager {
 			if (instancePerType.containsKey(shipType)) {
 				instancePerType.put(shipType, instancePerType.get(shipType) + 1);
 			} 
-			else {instancePerType.put(shipType, 1);}
+			else {
+				instancePerType.put(shipType, 1);
+			}
 		}
 		return instancePerType;
 	}
