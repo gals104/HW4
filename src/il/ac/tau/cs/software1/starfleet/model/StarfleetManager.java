@@ -140,11 +140,26 @@ public class StarfleetManager {
 	 * number of occurrences are sorted ascendingly by rank. Ranks that no officer has are not included.
 	 */
 	public static List<Map.Entry<OfficerRank, Integer>> getOfficerRanksSortedByPopularity(Collection<Spaceship> fleet) {
-		// TODO (Question 9): implement
-		return null;
+		Map<OfficerRank, Integer> rankCounts = new HashMap<>();
+
+		for (Spaceship ship : fleet){
+			for (CrewMember crewMember : ship.getCrewMembers()){
+				if (crewMember instanceof Officer){
+					OfficerRank rank = ((Officer) crewMember).getRank();
+					if (rankCounts.containsKey(rank)) {
+						rankCounts.put(rank, rankCounts.get(rank) + 1);
+					} 
+					else {
+						rankCounts.put(rank, 1);
+					}
+			    }
+			}
+		}
+
+		List<Map.Entry<OfficerRank, Integer>> officerRankList = new ArrayList<>(rankCounts.entrySet());
+		Collections.sort(officerRankList, new RankPopularityComparator());
+		return officerRankList;
 	}
-
-
 
 	/*
 	 * a class that creates special way to compare ships:
@@ -165,5 +180,22 @@ public class StarfleetManager {
 		}
 	}
 
+
+	/*
+	 * a class that creates special way to compare ships:
+	 * descending order by fire power, and then in descending order by 
+	 * commission year, and finally in ascending order by name
+	 */
+	private static class RankPopularityComparator implements Comparator<Map.Entry<OfficerRank, Integer>> {
+		
+		@Override
+		public int compare(Map.Entry<OfficerRank, Integer> rankEntry1 , Map.Entry<OfficerRank, Integer> rankEntry2) {
+			int countCompare = Integer.compare(rankEntry1.getValue(), rankEntry2.getValue());
+			if (countCompare != 0) {
+				return countCompare;
+			}
+			return rankEntry1.getKey().compareTo(rankEntry2.getKey());
+		}
+	}
 	
 }
