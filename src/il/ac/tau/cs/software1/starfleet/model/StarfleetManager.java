@@ -6,6 +6,7 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -63,9 +64,15 @@ public class StarfleetManager {
 	 * Returns a set containing the names of all the fleet's weapons installed on any ship
 	 */
 	public static Set<String> getFleetWeaponNames(Collection<Spaceship> fleet) {
-		// TODO (Question 7): implement
-		return null;
-
+		Set<String> weaponNames = new HashSet<String>();
+		for (Spaceship ship: fleet){
+			if (ship instanceof myAbstractBattleShip){
+				for(Weapon weapon : ((myAbstractBattleShip) ship).getWeapon()){
+					weaponNames.add(weapon.getName());
+				}
+			}
+		}
+		return weaponNames;
 	}
 
 	/*
