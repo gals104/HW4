@@ -1,5 +1,7 @@
 package il.ac.tau.cs.software1.starfleet.controller;
 
+import java.util.List;
+
 import il.ac.tau.cs.software1.starfleet.StarfleetReport;
 import il.ac.tau.cs.software1.starfleet.model.*;
 import il.ac.tau.cs.software1.starfleet.view.*;
@@ -20,14 +22,23 @@ public class StarfleetController {
 		this.fleet = fleet;
 		this.view = view;
 
-		// TODO (Question 13): add a listener to the fleet, and show the fleet in the view
-
+		//Question 13: add a listener to the fleet, and show the fleet in the view
+		fleet.addListener(new FleetListener() {
+			@Override
+			public void fleetChanged() {refresh();}
+		});
+		refresh();
 		// TODO (Question 14): set the three callbacks of the view
 	}
 
 	// Shows the current state of the fleet in the view: the ships, and the status line
 	public void refresh() {
-		// TODO (Question 13): implement
+		List<Spaceship> ships = fleet.getShips();
+		view.showShips(ships);
+		String status = "Ships: " + ships.size()
+				+ " | Crew members: " + StarfleetManager.getTotalNumberOfFleetCrewMembers(ships)
+				+ " | Annual maintenance cost: " + StarfleetManager.getTotalMaintenanceCost(ships);
+		view.showStatus(status);
 	}
 
 	// The user filled the "Commission Ship" form
