@@ -181,11 +181,10 @@ public class StarfleetManager {
 	}
 
 
-	/*
-	 * a class that creates special way to compare ships:
-	 * descending order by fire power, and then in descending order by 
-	 * commission year, and finally in ascending order by name
-	 */
+    /*
+	* Compares two (OfficerRank, count) entries in ascending order by count,
+	* and then in ascending order by rank.
+	*/
 	private static class RankPopularityComparator implements Comparator<Map.Entry<OfficerRank, Integer>> {
 		
 		@Override
