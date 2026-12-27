@@ -85,7 +85,7 @@ public class ShipsTableModel extends AbstractTableModel {
 		case 6:
 			return ship.getAnnualMaintenanceCost();
 		default:
-			return "";
+			return null;
 		}
 	}
 }
