@@ -81,7 +81,7 @@ public class ShipsTableModel extends AbstractTableModel {
 		case 4:
 			return ship.getFirePower();
 		case 5:
-			return ship.getCrewMembers();
+			return ship.getCrewMembers().size();
 		case 6:
 			return ship.getAnnualMaintenanceCost();
 		default:
