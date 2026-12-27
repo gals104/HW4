@@ -49,16 +49,13 @@ class AverageAgeOfOfficersTest {
         assertEquals(36.0f, StarfleetManager.getAverageAgeOfFleetOfficers(fleet));
     }
 
-    // TODO (Question 10): replace this test with a test of your own, which fails because of
-    // the bug. Give it a name that says what it checks. You may add more than one test.
+    //Question 10: checks that the average age is not truncated by integer division
     @Test
-    void q10_myTest() {
+    void q10_myTestCheckUnroundedResults() {
         List<Spaceship> fleet = new ArrayList<>();
         fleet.add(shipWithCrew("USS Lantree",
                 new Officer("Dan", 36, 9, OfficerRank.Commander),
-                new Officer("Kay", 30, 4, OfficerRank.Lieutenant),
-                new CrewWoman(40, 30, "Shira"),      // not an officer
-                new Cylon("One", 8, 2, 6)));        // not an officer
+                new Officer("Kay", 30, 4, OfficerRank.Lieutenant)));
         fleet.add(shipWithCrew("USS Arava",
                 new Officer("Dana", 50, 30, OfficerRank.Admiral),
                 new Officer("Din", 29, 5, OfficerRank.Lieutenant)));
