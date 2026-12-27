@@ -23,36 +23,52 @@ public class StarfleetController {
 		this.view = view;
 
 		//Question 13: add a listener to the fleet, and show the fleet in the view
-		fleet.addListener(new FleetListener() {
-			@Override
-			public void fleetChanged() {refresh();}
-		});
+		this.fleet.addListener((() -> refresh()));
+		//Question 14: set the three callbacks of the view
+		this.view.setCommissionCallback(((ShipForm form) -> commission(form)));
+		this.view.setDecommissionCallback(((Spaceship ship) -> decommission(ship)));
+		this.view.setReportCallback((() -> report()));
 		refresh();
-		// TODO (Question 14): set the three callbacks of the view
 	}
 
 	// Shows the current state of the fleet in the view: the ships, and the status line
 	public void refresh() {
-		List<Spaceship> ships = fleet.getShips();
+		List<Spaceship> ships = this.fleet.getShips();
 		view.showShips(ships);
 		String status = "Ships: " + ships.size()
 				+ " | Crew members: " + StarfleetManager.getTotalNumberOfFleetCrewMembers(ships)
 				+ " | Annual maintenance cost: " + StarfleetManager.getTotalMaintenanceCost(ships);
-		view.showStatus(status);
+		this.view.showStatus(status);
 	}
 
 	// The user filled the "Commission Ship" form
 	public void commission(ShipForm form) {
-		// TODO (Question 14): implement
+		if (form.name == null || form.name.trim().isEmpty()) {
+			this.view.showError("A ship must have a name");
+			return;
+		}
+
+		Spaceship newShip = ShipFactory.create(form);
+		boolean isShipAdded = this.fleet.add(newShip);
+		if (! isShipAdded){
+			this.view.showError("The fleet already has a ship named " + newShip.getName());
+		}
 	}
 
 	// The user asked to decommission the given ship (null if no ship was selected)
 	public void decommission(Spaceship ship) {
-		// TODO (Question 14): implement
+		if (ship == null){
+			this.view.showError("No ship is selected");
+			return;
+		}
+
+		this.fleet.remove(ship);
+
 	}
 
 	// The user asked for the official fleet report
 	public void report() {
-		// TODO (Question 14): implement
+		String report = StarfleetReport.create(this.fleet.getShips());
+		this.view.showReport(report);
 	}
 }
